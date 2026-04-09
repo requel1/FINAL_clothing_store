@@ -1,0 +1,202 @@
+/* ===== ОБЩИЕ СТИЛИ ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0f2a 0%, #0d1b3e 50%, #0a0f2a 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ===== НАВБАР ===== */
+.navbar {
+    background: linear-gradient(90deg, #1a1a3e, #0d0d2b) !important;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+    border-bottom: 1px solid rgba(100,150,255,0.3);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #7cb9ff !important;
+}
+
+.navbar-brand:hover {
+    color: #a3d0ff !important;
+}
+
+.nav-link {
+    color: #ccd6f6 !important;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #7cb9ff !important;
+    transform: translateY(-2px);
+}
+
+/* ===== КАРТОЧКИ ТОВАРОВ ===== */
+.card {
+    background: rgba(20, 30, 55, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(100, 150, 255, 0.2);
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    color: white;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3), 0 0 20px rgba(100,150,255,0.2);
+    border-color: rgba(100,150,255,0.5);
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #7cb9ff;
+}
+
+.card-text {
+    color: #ffd966;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    border-radius: 25px;
+    padding: 8px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #2c5f9a, #1a3a6e) !important;
+    color: white !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #3a7bc2, #2c5f9a) !important;
+    transform: scale(1.02);
+    box-shadow: 0 0 12px rgba(60, 120, 200, 0.5);
+}
+
+.btn-success {
+    background: linear-gradient(90deg, #1e6b3b, #14522d) !important;
+    color: white !important;
+}
+
+.btn-success:hover {
+    background: linear-gradient(90deg, #2a8a4a, #1e6b3b) !important;
+    transform: scale(1.02);
+    box-shadow: 0 0 12px rgba(40, 140, 70, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(90deg, #4a5568, #2d3748) !important;
+    color: white !important;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(90deg, #5a6b80, #4a5568) !important;
+    transform: scale(1.02);
+}
+
+.btn-danger {
+    background: linear-gradient(90deg, #8b1a1a, #5c1010) !important;
+    border-radius: 20px;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(90deg, #a52222, #8b1a1a) !important;
+}
+
+/* ===== ТАБЛИЦА КОРЗИНЫ ===== */
+.table {
+    background: rgba(20, 30, 55, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+    color: #ccd6f6;
+}
+
+.table thead {
+    background: linear-gradient(90deg, #1a2a4a, #0f1a30);
+    color: #7cb9ff;
+}
+
+.table tbody tr:hover {
+    background: rgba(50, 70, 110, 0.6);
+}
+
+/* ===== ФОРМЫ ===== */
+.form-control {
+    border-radius: 25px;
+    border: 1px solid rgba(100, 150, 255, 0.3);
+    background: rgba(10, 15, 35, 0.8);
+    color: white;
+    padding: 10px 15px;
+}
+
+.form-control:focus {
+    border-color: #7cb9ff;
+    box-shadow: 0 0 0 0.2rem rgba(100, 150, 255, 0.25);
+    background: rgba(10, 15, 35, 0.9);
+    color: white;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #7cb9ff;
+}
+
+/* ===== ЗАГОЛОВКИ ===== */
+h1, h2, h3, h4 {
+    color: #7cb9ff;
+    font-weight: 600;
+    text-shadow: 0 0 5px rgba(100,150,255,0.3);
+}
+
+/* ===== ПОДВАЛ ===== */
+footer {
+    background: linear-gradient(90deg, #0d0d2b, #0a0a1a);
+    color: #7cb9ff;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    border-top: 1px solid rgba(100,150,255,0.2);
+}
+
+/* ===== КОНТЕЙНЕР ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 180px;
+    }
+
+    .btn {
+        padding: 6px 15px;
+        font-size: 0.9rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
