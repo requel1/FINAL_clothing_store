@@ -19,3 +19,6 @@ def product_list(request):
     page_number = request.GET.get('page')
     products = paginator.get_page(page_number)
     return render(request, 'catalog/product_list.html', {'products': products})
+
+def home(request):
+    return render(request, 'catalog/home.html')
