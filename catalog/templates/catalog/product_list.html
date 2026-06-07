@@ -22,6 +22,18 @@
 <div class="container">
     <h1 class="my-4">Каталог товаров</h1>
 
+    <div class="row mb-4">
+        <div class="col-md-6 mx-auto">
+            <form method="get" action="/catalog/" class="d-flex gap-2">
+                <input type="text" name="search" class="form-control" placeholder="Поиск одежды..." value="{{ search_query }}">
+                <button type="submit" class="btn btn-primary px-4">Найти</button>
+                {% if search_query %}
+                    <a href="/catalog/" class="btn btn-outline-secondary">Сбросить</a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
     <div class="row">
         {% for product in products %}
         <div class="col-md-4 mb-4">
@@ -31,13 +43,23 @@
                 {% else %}
                     <img src="https://via.placeholder.com/300x200?text=Нет+фото" class="card-img-top" alt="Нет фото" style="height: 200px; object-fit: cover;">
                 {% endif %}
-                <div class="card-body">
+                <div class="card-body d-flex flex-column">
                     <h5 class="card-title">{{ product.name }}</h5>
                     <p class="card-text">Цена: {{ product.price }} ₽</p>
-                    <a href="/catalog/{{ product.id }}/" class="btn btn-primary">Подробнее</a>
-                    <a href="/cart/add/{{ product.id }}/" class="btn btn-success">В корзину</a>
+                    <div class="mt-auto">
+                        <form action="{% url 'cart:cart_add' product.id %}" method="post" style="display: inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="size" value="M">
+                            <a href="/catalog/{{ product.id }}/" class="btn btn-primary">Подробнее</a>
+                            <button type="submit" class="btn btn-success">В корзину</button>
+                        </form>
+                    </div>
                 </div>
             </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center my-5">
+            <h3>Товары по вашему запросу не найдены.</h3>
         </div>
         {% endfor %}
     </div>
@@ -47,10 +69,10 @@
         <ul class="pagination justify-content-center">
             {% if products.has_previous %}
                 <li class="page-item">
-                    <a class="page-link" href="?page=1">Первая</a>
+                    <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}">Первая</a>
                 </li>
                 <li class="page-item">
-                    <a class="page-link" href="?page={{ products.previous_page_number }}">Назад</a>
+                    <a class="page-link" href="?page={{ products.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}">Назад</a>
                 </li>
             {% endif %}
 
@@ -62,10 +84,10 @@
 
             {% if products.has_next %}
                 <li class="page-item">
-                    <a class="page-link" href="?page={{ products.next_page_number }}">Вперёд</a>
+                    <a class="page-link" href="?page={{ products.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}">Вперёд</a>
                 </li>
                 <li class="page-item">
-                    <a class="page-link" href="?page={{ products.paginator.num_pages }}">Последняя</a>
+                    <a class="page-link" href="?page={{ products.paginator.num_pages }}{% if search_query %}&search={{ search_query }}{% endif %}">Последняя</a>
                 </li>
             {% endif %}
         </ul>

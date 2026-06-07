@@ -41,7 +41,7 @@
                 <p><strong>Состав заказа:</strong></p>
                 <ul>
                     {% for item in order.items.all %}
-                        <li>{{ item.product.name }} — {{ item.quantity }} шт. — {{ item.price }} ₽</li>
+                        <li>{{ item.product.name }} (Размер: <strong>{{ item.size }}</strong>) — {{ item.quantity }} шт. — {{ item.price }} ₽</li>
                     {% endfor %}
                 </ul>
                 <p><strong>Итого:</strong> {{ order.get_total_cost }} ₽</p>

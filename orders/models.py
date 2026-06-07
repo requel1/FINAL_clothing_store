@@ -33,6 +33,8 @@ class OrderItem(models.Model):
     product = models.ForeignKey(Product, related_name='order_items', on_delete=models.CASCADE)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     quantity = models.PositiveIntegerField(default=1)
+   
+    size = models.CharField(max_length=10, default='M')
 
     def __str__(self):
         return f"{self.id}"

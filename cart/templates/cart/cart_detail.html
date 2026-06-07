@@ -31,6 +31,7 @@
                 <tr>
                     <th>Фото</th>
                     <th>Товар</th>
+                    <th>Размер</th>
                     <th>Цена</th>
                     <th>Количество</th>
                     <th>Сумма</th>
@@ -46,9 +47,10 @@
                         {% endif %}
                     </td>
                     <td>{{ item.product.name }}</td>
+                    <td><span class="badge bg-secondary fs-6">{{ item.size }}</span></td>
                     <td>{{ item.price }} ₽</td>
                     <td>
-                        <form action="/cart/update/{{ item.product.id }}/" method="post" style="display: flex; gap: 5px; align-items: center;">
+                        <form action="/cart/update/{{ item.product.id }}/{{ item.size }}/" method="post" style="display: flex; gap: 5px; align-items: center;">
                             {% csrf_token %}
                             <button type="submit" name="quantity" value="{{ item.quantity|add:'-1' }}" class="btn btn-secondary btn-sm" {% if item.quantity <= 1 %}disabled{% endif %}>-</button>
                             <span style="min-width: 40px; text-align: center;">{{ item.quantity }}</span>
@@ -57,7 +59,7 @@
                     </td>
                     <td>{{ item.total_price }} ₽</td>
                     <td>
-                        <a href="/cart/remove/{{ item.product.id }}/" class="btn btn-danger btn-sm">Удалить</a>
+                        <a href="/cart/remove/{{ item.product.id }}/{{ item.size }}/" class="btn btn-danger btn-sm">Удалить</a>
                     </td>
                 </tr>
                 {% endfor %}

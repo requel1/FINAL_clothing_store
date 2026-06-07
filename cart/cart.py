@@ -10,43 +10,47 @@ class Cart:
             cart = self.session[settings.CART_SESSION_ID] = {}
         self.cart = cart
 
-    def add(self, product, quantity=1):
-        product_id = str(product.id)
-        if product_id not in self.cart:
-            self.cart[product_id] = {'quantity': 0, 'price': str(product.price)}
-        self.cart[product_id]['quantity'] += quantity
+    def add(self, product, size, quantity=1):
+        item_id = f"{product.id}_{size}"
+        if item_id not in self.cart:
+            self.cart[item_id] = {
+                'quantity': 0, 
+                'price': str(product.price),
+                'size': size,
+                'product_id': product.id
+            }
+        self.cart[item_id]['quantity'] += quantity
         self.save()
 
     def save(self):
         self.session[settings.CART_SESSION_ID] = self.cart
         self.session.modified = True
 
-    def remove(self, product):
-        product_id = str(product.id)
-        if product_id in self.cart:
-            del self.cart[product_id]
+    def remove(self, product, size):
+        item_id = f"{product.id}_{size}"
+        if item_id in self.cart:
+            del self.cart[item_id]
             self.save()
 
     def __iter__(self):
-        product_ids = self.cart.keys()
+        product_ids = [item['product_id'] for item in self.cart.values()]
         products = Product.objects.filter(id__in=product_ids)
-        cart = self.cart.copy()
-
-        for product in products:
-            cart[str(product.id)]['product'] = product
-
-        for item in cart.values():
+        product_dict = {product.id: product for product in products}
+        
+        for item_id, item in self.cart.items():
+            product_obj = product_dict.get(item['product_id'])
+            item['product'] = product_obj
             item['price'] = float(item['price'])
             item['total_price'] = item['price'] * item['quantity']
             yield item
 
-    def update(self, product, quantity):
-        product_id = str(product.id)
-        if product_id in self.cart:
+    def update(self, product, size, quantity):
+        item_id = f"{product.id}_{size}"
+        if item_id in self.cart:
             if quantity > 0:
-                self.cart[product_id]['quantity'] = quantity
+                self.cart[item_id]['quantity'] = quantity
             else:
-                del self.cart[product_id]
+                del self.cart[item_id]
             self.save()
 
     def __len__(self):
